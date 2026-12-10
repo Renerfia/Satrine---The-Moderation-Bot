@@ -24,6 +24,7 @@ Configure these GitHub repository settings under **Settings → Secrets and vari
 
 The workflow reads Discord user links from `database/database.db`. Commit that database file so the workflow can access the mappings. It contains Discord IDs and moderation data, so only commit it to a private repository if you accept storing that data in Git history. Update and commit it when the mappings change.
 
+The workflow also runs `uv sync --frozen`, so commit both `pyproject.toml` and `uv.lock`.
 GitHub-hosted runners are temporary and do not keep local database changes between runs.
 
 ## Syncing clan members

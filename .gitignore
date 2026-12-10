@@ -8,7 +8,6 @@ wheels/
 
 # Virtual environments
 .venv
-*.db" > .gitignore
-pyproject.toml
-uv.lock
+
+# Local environment variables
 .env
