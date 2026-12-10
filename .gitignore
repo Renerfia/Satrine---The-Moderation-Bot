@@ -11,5 +11,4 @@ wheels/
 *.db" > .gitignore
 pyproject.toml
 uv.lock
-database/database.db
 .env

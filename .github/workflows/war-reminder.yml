@@ -1,0 +1,45 @@
+name: Clan war reminder
+
+on:
+  schedule:
+    - cron: "0 */4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: clan-war-reminder
+  cancel-in-progress: false
+
+jobs:
+  send-reminder:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Install dependencies
+        run: uv sync --frozen
+
+      - name: Verify committed database exists
+        run: |
+          if [ ! -f database/database.db ]; then
+            echo "database/database.db is missing. Commit the initialized database first."
+            exit 1
+          fi
+
+      - name: Send war reminder
+        run: uv run python -m coc_features.war_reminder
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          WAR_CHANNEL_ID: ${{ vars.WAR_CHANNEL_ID }}
+          CLAN_TAG: ${{ vars.CLAN_TAG }}

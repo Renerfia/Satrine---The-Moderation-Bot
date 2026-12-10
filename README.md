@@ -14,6 +14,22 @@ Preventing normal user using moderation commands.
 - It was built using python using **Py-cord** library.
 - The database built with **SQLite** for python.
 
+## War attack reminder
+The GitHub Actions workflow in `.github/workflows/war-reminder.yml` runs every four hours (UTC) and can also be started manually. It runs a one-shot report script instead of keeping `bot.py` running.
+
+Configure these GitHub repository settings under **Settings → Secrets and variables → Actions**:
+- Add `BOT_TOKEN` as a repository secret.
+- Add `WAR_CHANNEL_ID` as a repository variable.
+- Add `CLAN_TAG` as a repository variable if you want to override the default clan tag.
+
+The workflow reads Discord user links from `database/database.db`. Commit that database file so the workflow can access the mappings. It contains Discord IDs and moderation data, so only commit it to a private repository if you accept storing that data in Git history. Update and commit it when the mappings change.
+
+GitHub-hosted runners are temporary and do not keep local database changes between runs.
+
+## Syncing clan members
+Run `uv run python -m coc_features.clan_info` to fetch the current roster from the official Clash of Clans API and save each member's tag, name, and full API response in the `clan_roster` table. Set `COC_API_TOKEN` to a valid API token first; `CLAN_TAG` is optional and defaults to `2UQQJ088P`.
+
+The API token must be kept private. The roster table is separate from `clan_members`, which stores the Discord user ID linked to a Clash of Clans member tag.
 
 
 
