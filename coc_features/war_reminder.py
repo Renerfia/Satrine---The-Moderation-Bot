@@ -1,6 +1,6 @@
 import asyncio
 import os
-
+import random
 import discord
 from dotenv import load_dotenv
 
@@ -8,6 +8,24 @@ from coc_features.coc_war import get_members_with_remaining_attacks
 from database.clan_members_db import get_player_discord_id
 
 DEFAULT_CLAN_TAG = "2UQQJ088P"
+
+phrases = [
+    "Look who didn't attack. An absolute blyat!",
+    "Your attacks are rarer than your brain cells.",
+    "Bro joined the war just to spectate 💀",
+    "Congratulations! You've mastered the art of doing absolutely nothing.",
+    "Even the enemy clan is disappointed in you.",
+    "Did you forget you're actually playing?",
+    "Your war participation is a work of fiction.",
+    "Bro thinks this is a sightseeing tour.",
+    "The clan donated troops. You donated disappointment.",
+    "Wake up, soldier. This isn't a retirement home.",
+    "Your village called. Even it wants you to attack.",
+    "At this point, the enemy deserves your stars.",
+    "NPC behavior detected.",
+    "Two attacks available. Zero brain activity.",
+    "Bro's attack strategy: remain offline."
+]
 
 
 def build_war_reminder(clan_tag: str) -> str:
@@ -22,13 +40,20 @@ def build_war_reminder(clan_tag: str) -> str:
         member_name = str(member["name"])
         remaining_attacks = int(member["remaining_attacks"])
         discord_id = get_player_discord_id(member_tag)
-        mention = f" <@{discord_id}>" if discord_id is not None else ""
+        player = (
+            f"<@{discord_id}> ({member_name})"
+            if discord_id is not None
+            else f"{member_name} ({member_tag})"
+        )
+        attack_word = "attack" if remaining_attacks == 1 else "attacks"
+        bot_feedback = random.choice(phrases)
+
         lines.append(
-            f"- {member_name} ({member_tag}) — "
-            f"{remaining_attacks} attack(s) left{mention}"
+            f"- {player}: You still have **{remaining_attacks} {attack_word}** "
+            f"left to use. {bot_feedback}"
         )
 
-    return "Members with remaining war attacks:\n" + "\n".join(lines)
+    return "ATTENTION SENATORS! War check!:\n" + "\n".join(lines)
 
 
 async def send_war_reminder() -> None:
