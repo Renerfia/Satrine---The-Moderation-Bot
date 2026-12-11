@@ -15,7 +15,7 @@ Preventing normal user using moderation commands.
 - The database built with **SQLite** for python.
 
 ## War attack reminder
-The GitHub Actions workflow in `.github/workflows/war-reminder.yml` runs every four hours (UTC) and can also be started manually. It runs a one-shot report script instead of keeping `bot.py` running.
+The GitHub Actions workflow in `.github/workflows/war-reminder.yml` runs every two hours (UTC) and can also be started manually. It runs a one-shot report script instead of keeping `bot.py` running.
 
 Configure these GitHub repository settings under **Settings → Secrets and variables → Actions**:
 - Add `BOT_TOKEN` as a repository secret.
