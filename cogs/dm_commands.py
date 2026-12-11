@@ -18,7 +18,7 @@ class DirectMessageModeration(commands.Cog):
         try:
             await user.send(message + "\nPlease do not reply.")
             await ctx.respond(
-                f"{user.mention}-কে message পাঠানো হয়েছে.",
+                f"{str(user.mention)}-কে message পাঠানো হয়েছে.",
                 ephemeral=True,
             )
         except discord.Forbidden:
