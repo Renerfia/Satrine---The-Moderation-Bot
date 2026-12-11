@@ -26,3 +26,7 @@ class DirectMessageModeration(commands.Cog):
                 "ব্যবহারকারী DM বন্ধ রেখেছেন।",
                 ephemeral=True,
             )
+
+
+def setup(bot):
+    bot.add_cog(DirectMessageModeration(bot))
