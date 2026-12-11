@@ -15,7 +15,7 @@ bot = commands.Bot(command_prefix="!", intents=intents, debug_guilds=[1489671323
 
 bot.load_extension("cogs.moderation")
 bot.load_extension("cogs.clan_moderation")
-bot.load_extension("cogs.dm_command")
+bot.load_extension("cogs.dm_commands")
 
 init_db()  # Initialize the database when the bot starts. but it creates db for warnings
 
