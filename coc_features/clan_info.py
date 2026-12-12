@@ -1,7 +1,11 @@
+import os
 from typing import Any
 from urllib.parse import quote
 
 import requests
+from dotenv import load_dotenv
+
+from database.clan_members_db import save_clan_roster
 
 API_BASE_URL = "https://api.clashk.ing/v2"
 REQUEST_TIMEOUT = 15
@@ -51,6 +55,7 @@ def get_clan_members(clan_tag: str) -> list[dict[str, Any]]:
 def print_clan_members(clan_tag: str) -> None:
     """Print each cached clan member's name, tag, and Town Hall level."""
     members = get_clan_members(clan_tag)
+    save_clan_roster(clan_tag, members)
 
     print(f"Clan members ({len(members)}):")
     for member in members:
@@ -59,7 +64,9 @@ def print_clan_members(clan_tag: str) -> None:
 
 
 if __name__ == "__main__":
+    load_dotenv()
+    clan_tag = os.getenv("CLAN_TAG") or DEFAULT_CLAN_TAG
     try:
-        print_clan_members(DEFAULT_CLAN_TAG)
+        print_clan_members(clan_tag)
     except LookupError as error:
         print(f"Unable to list every clan member: {error}")

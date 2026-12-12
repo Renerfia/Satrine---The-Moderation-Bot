@@ -7,5 +7,6 @@ requires-python = ">=3.13"
 dependencies = [
     "dotenv>=0.9.9",
     "py-cord>=2.8.1",
+    "pydantic-ai>=2.81.0",
     "requests>=2.34.2",
 ]

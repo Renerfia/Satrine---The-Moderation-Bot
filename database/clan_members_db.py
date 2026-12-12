@@ -76,6 +76,24 @@ def save_clan_roster(
             )
 
 
+def get_saved_clan_roster(clan_tag: str) -> list[dict[str, Any]]:
+    """Return the saved Clash of Clans roster for a clan."""
+    init_db()
+
+    with sqlite3.connect(DB_PATH) as connection:
+        rows = connection.execute(
+            """
+            SELECT member_data FROM clan_roster
+            WHERE clan_tag = ?
+            ORDER BY member_name COLLATE NOCASE
+            """,
+            (clan_tag,),
+        ).fetchall()
+
+    members = [json.loads(row[0]) for row in rows]
+    return [member for member in members if isinstance(member, dict)]
+
+
 def add_discord_user_to_clan(member_tag: str, discord_user_id: int) -> None:
     """Associate a Clash of Clans member tag with a Discord user ID."""
     init_db()
