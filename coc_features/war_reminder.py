@@ -32,7 +32,10 @@ def build_war_reminder(clan_tag: str) -> str:
     """Build a reminder with CoC names and mentions for remaining attacks."""
     members = get_members_with_remaining_attacks(clan_tag)
     if not members:
-        return "No active war or no members with remaining attacks."
+        return (
+            "No regular war battle is in progress, or all clan members have "
+            "used their attacks."
+        )
 
     lines = []
     for member in members:
