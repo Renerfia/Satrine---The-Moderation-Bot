@@ -4,7 +4,7 @@ import random
 import discord
 from dotenv import load_dotenv
 
-from coc_features.coc_war import get_members_with_remaining_attacks
+from coc_features.coc_war import get_current_war_details
 from database.clan_members_db import get_player_discord_id
 
 DEFAULT_CLAN_TAG = "2UQQJ088P"
@@ -30,9 +30,29 @@ phrases = [
 
 def build_war_reminder(clan_tag: str) -> str:
     """Build a reminder with CoC names and mentions for remaining attacks."""
-    members = get_members_with_remaining_attacks(clan_tag)
+    war = get_current_war_details(clan_tag)
+    status = war["status"]
+    members = war["members"]
+    if status == "inactive":
+        return "No active war."
+    if status == "api_error":
+        error = war["error"]
+        if error == "missing_key":
+            return "War data unavailable: COC_API_KEY is not configured."
+        if error == "invalid_ip":
+            return "War data unavailable: COC_API_KEY does not allow this IP address."
+        if error == "invalid_scope":
+            return "War data unavailable: COC_API_KEY cannot access the Clash of Clans API."
+        return "War data unavailable: the Clash of Clans API rejected the request."
+    if status == "active_unavailable":
+        return (
+            "Active war detected, but ClashKing has not returned the member "
+            "and attack details yet."
+        )
     if not members:
-        return "No active war or no members with remaining attacks."
+        opponent = war.get("opponent_name")
+        opponent_text = f" vs **{opponent}**" if opponent else ""
+        return f"Active war{opponent_text}: no members have remaining attacks."
 
     lines = []
     for member in members:
@@ -53,7 +73,10 @@ def build_war_reminder(clan_tag: str) -> str:
             f"left to use. {bot_feedback}"
         )
 
-    return "ATTENTION SENATORS! War check!:\n" + "\n".join(lines)
+    opponent = war.get("opponent_name")
+    opponent_text = f"Night Reign vs **{opponent}**" if opponent else ""
+    header = f"ATTENTION SENATORS! {opponent_text}:\n"
+    return header + "\n".join(lines)
 
 
 async def send_war_reminder() -> None:
